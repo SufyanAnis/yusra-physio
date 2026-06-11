@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f7f4ee;
+  color: #1d2b2a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide number input spinners, smooth scroll padding for sticky nav */
+section[id] {
+  scroll-margin-top: 80px;
+}
