@@ -2,17 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #f7f3ec;
+    color: #17231f;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Account for sticky header when jumping to anchors */
+  section[id],
+  div[id] {
+    scroll-margin-top: 88px;
+  }
+  /* Consistent, visible focus ring (WCAG AA) */
+  :focus-visible {
+    outline: 2px solid #0e4c47;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: #cfe0d7;
+    color: #0a3a36;
+  }
 }
 
-body {
-  background: #f7f4ee;
-  color: #1d2b2a;
-  -webkit-font-smoothing: antialiased;
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-eyebrow text-clay;
+  }
+  .section {
+    @apply px-5 sm:px-6 lg:px-8;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-content;
+  }
+  /* Headings: editorial, not bold-everything */
+  .h-display {
+    @apply font-serif font-medium tracking-tight text-ink;
+  }
 }
 
-/* Hide number input spinners, smooth scroll padding for sticky nav */
-section[id] {
-  scroll-margin-top: 80px;
+@layer utilities {
+  /* Scroll reveal — restrained, fast */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
 }

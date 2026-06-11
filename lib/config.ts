@@ -1,21 +1,38 @@
 /* =========================================================================
- *  ⚙️  EDIT YOUR DETAILS HERE — this is the only file you need to change.
+ *  ⚙️  EDIT YOUR DETAILS HERE — the only file you need to change for contact info.
  * ========================================================================= */
 
 export const site = {
-  name: "Yusra Arif",
+  name: "Dr. Yusra Arif",
+  shortName: "Yusra Arif",
   role: "Physiotherapist · OMPT",
 
-  // WhatsApp number in INTERNATIONAL format, digits only.
-  // UAE example: 9715XXXXXXXX  (drop the leading 0, no +, no spaces)  👇 CHANGE THIS
+  // WhatsApp number in INTERNATIONAL format, digits only (no +, no spaces).
   whatsapp: "923351105885",
 
   location: "Dubai, United Arab Emirates",
   linkedin: "https://www.linkedin.com/in/yusraarif-52b3001b7",
+  siteUrl: "https://yusra-physio-next.vercel.app",
 
-  // Default greeting used by the nav / hero / floating buttons
-  hello: "Hi Yusra! I'd like to ask about physiotherapy / book a session.",
+  hello:
+    "Hi Dr. Yusra! I'd like to ask about home-visit physiotherapy / book a session.",
 };
+
+/** Areas covered for home visits across Dubai (edit freely). */
+export const areas = [
+  "Downtown",
+  "Business Bay",
+  "Dubai Marina",
+  "JLT",
+  "JVC",
+  "Palm Jumeirah",
+  "Al Barsha",
+  "Jumeirah",
+  "Deira",
+  "Mirdif",
+  "Arabian Ranches",
+  "Dubai Hills",
+];
 
 /** Build a WhatsApp deep link with a pre-filled message. */
 export function waLink(text: string) {

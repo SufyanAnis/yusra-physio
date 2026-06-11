@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
+import { site, areas } from "@/lib/config";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,29 +12,69 @@ const inter = Inter({
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Yusra Arif — Physiotherapist (OMPT) | Home Visits & Consultations in Dubai",
+  metadataBase: new URL(site.siteUrl),
+  title:
+    "Dr. Yusra Arif — Home-Visit Physiotherapist (OMPT) in Dubai | DHA Licensed",
   description:
-    "Dr. Yusra Arif — DHA-licensed Physiotherapist (Masters in Orthopedic Manual Therapy). Home-visit physiotherapy, sports & post-op rehab, manual therapy and dry needling in Dubai. Book a consultation on WhatsApp.",
+    "DHA-licensed physiotherapist with a Masters in Orthopedic Manual Therapy. Home-visit physiotherapy across Dubai — manual therapy, sports & post-operative rehab, dry needling. Book a consultation on WhatsApp.",
   keywords: [
-    "physiotherapist Dubai",
     "home physiotherapy Dubai",
-    "manual therapy",
-    "sports rehab",
-    "post operative rehab",
-    "dry needling",
+    "physiotherapist Dubai",
+    "manual therapy Dubai",
+    "sports injury rehab Dubai",
+    "post operative rehabilitation",
+    "dry needling Dubai",
     "DHA licensed physiotherapist",
   ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Yusra Arif — Physiotherapist (OMPT) in Dubai",
+    title: "Dr. Yusra Arif — Home-Visit Physiotherapist (OMPT) in Dubai",
     description:
-      "DHA-licensed physiotherapy & home-visit rehab in Dubai. Book a consultation on WhatsApp.",
+      "DHA-licensed physiotherapy & home-visit rehab across Dubai. Book a consultation on WhatsApp.",
+    url: site.siteUrl,
+    siteName: "Dr. Yusra Arif Physiotherapy",
     type: "website",
+    locale: "en_AE",
   },
+  robots: { index: true, follow: true },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  name: "Dr. Yusra Arif — Home-Visit Physiotherapy",
+  description:
+    "DHA-licensed physiotherapist offering home-visit physiotherapy across Dubai: orthopedic manual therapy, sports and post-operative rehabilitation, dry needling and chronic pain management.",
+  url: site.siteUrl,
+  medicalSpecialty: "Physiotherapy",
+  areaServed: areas.map((a) => ({
+    "@type": "Place",
+    name: `${a}, Dubai`,
+  })),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Dubai",
+    addressCountry: "AE",
+  },
+  founder: {
+    "@type": "Person",
+    name: "Dr. Yusra Arif",
+    jobTitle: "Physiotherapist (Masters in Orthopedic Manual Therapy)",
+    alumniOf: "Riphah International University",
+  },
+  availableService: [
+    "Orthopedic & Manual Therapy",
+    "Sports Injury Rehabilitation",
+    "Post-Operative Rehabilitation",
+    "Chronic Pain Management",
+    "Dry Needling & Kinesiology Taping",
+    "Home Visit Physiotherapy",
+  ].map((name) => ({ "@type": "MedicalProcedure", name })),
 };
 
 export default function RootLayout({
@@ -41,7 +82,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </body>
     </html>
   );
 }
